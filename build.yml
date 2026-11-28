@@ -1,0 +1,22 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: dotnet build QuranSchoolFees.csproj -c Release -o out
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuranSchoolFees-exe
+          path: out/QuranSchoolFees.exe
